@@ -1,0 +1,116 @@
+
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrar Salida - Parqueadero La Estación 300</title>
+
+  <style>
+    :root { --blue:#4a90e2; --soft:#eaf4ff; --nav:#063a5b; }
+
+    body {
+      margin: 0;
+      background: var(--soft);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    header {
+      background: linear-gradient(90deg, var(--blue), #67aefc);
+      color: white;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    header img {
+      height: 55px;
+    }
+
+    .container {
+      max-width: 420px;
+      margin: 50px auto;
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(10,30,60,0.1);
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: 1px solid #dceefb;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: var(--nav);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 16px;
+      font-size: 16px;
+    }
+
+    #msg {
+      margin-top: 12px;
+      font-weight: bold;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="../img/logo.png" alt="Logo">
+    <h2>Registrar Salida</h2>
+  </header>
+
+  <div class="container">
+    <h3>Salida de Vehículo</h3>
+
+    <input id="placa" placeholder="Placa del vehículo">
+
+    <button id="btnSalida">Registrar Salida</button>
+
+    <div id="msg"></div>
+
+    <a href="index.html" style="display:block;text-align:center;margin-top:12px;color:#063a5b;">Volver al panel</a>
+  </div>
+
+  <script>
+    const API = "http://localhost:5000";
+
+    document.getElementById("btnSalida").addEventListener("click", async () => {
+      const placa = document.getElementById("placa").value.trim();
+      const msg = document.getElementById("msg");
+
+      if (!placa) {
+        msg.style.color = "red";
+        msg.innerText = "Ingrese una placa";
+        return;
+      }
+
+      const res = await fetch(API + "/salida/" + placa, {
+        method: "POST",
+        credentials: "include"
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        msg.style.color = "green";
+        msg.innerText = data.mensaje + " (Tiempo: " + data.tiempo_estacionado + ")";
+      } else {
+        msg.style.color = "red";
+        msg.innerText = data.mensaje;
+      }
+    });
+  </script>
+</body>
+</html>
+

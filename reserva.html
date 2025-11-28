@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Reserva en Línea - Parqueadero</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- ENCABEZADO -->
+  <div class="header">
+    <div class="brand">
+      <img src="img/logo.png" alt="Logo" class="logo">
+      <div>
+        <strong>Parqueadero La Estación</strong>
+        <div class="sub">Sistema de Reservas</div>
+      </div>
+    </div>
+
+    <a href="index.html" class="logout-btn">Volver</a>
+  </div>
+
+  <!-- CONTENIDO -->
+  <div class="contenido">
+    
+    <!-- TARJETA DEL FORMULARIO -->
+    <div class="card">
+      <h2>Reservar Puesto</h2>
+
+      <label>Nombre</label>
+      <input type="text" id="nombre">
+
+      <label>Placa</label>
+      <input type="text" id="placa">
+
+      <label>Fecha</label>
+      <input type="date" id="fecha">
+
+      <label>Hora</label>
+      <input type="time" id="hora">
+
+      <label>Duración (horas)</label>
+      <input type="number" id="duracion" min="1" value="1">
+
+      <label>Puesto</label>
+      <select id="puesto"></select>
+
+      <button class="btn" onclick="reservar()">Guardar Reserva</button>
+
+      <div id="mensaje" class="mensaje"></div>
+    </div>
+
+    <!-- TARJETA LISTADO RESERVAS -->
+    <div class="card">
+      <h2>Reservas Actuales</h2>
+      <div id="lista"></div>
+    </div>
+
+  </div>
+
+<script>
+  // Número de puestos del parqueadero
+  const NUM_PUESTOS = 8;
+
+  function cargarPuestos(){
+    const puesto = document.getElementById("puesto");
+    for(let i=1;i<=NUM_PUESTOS;i++){
+      let option = document.createElement("option");
+      option.value = i;
+      option.textContent = "Puesto " + i;
+      puesto.appendChild(option);
+    }
+  }
+
+  function obtenerReservas(){
+    return JSON.parse(localStorage.getItem("reservas") || "[]");
+  }
+
+  function guardarReservas(data){
+    localStorage.setItem("reservas", JSON.stringify(data));
+  }
+
+  function mostrarReservas(){
+    const lista = document.getElementById("lista");
+    const reservas = obtenerReservas();
+
+    if(reservas.length === 0){
+      lista.innerHTML = "<p>No hay reservas.</p>";
+      return;
+    }
+
+    lista.innerHTML = reservas.map((r, idx) => `
+      <div style="border-bottom:1px solid #ddd; padding:8px 0;">
+        <strong>${r.nombre}</strong> - ${r.placa}<br>
+        Fecha: ${r.fecha} - ${r.hora}<br>
+        Duración: ${r.duracion}h<br>
+        Puesto: ${r.puesto}<br>
+        <button onclick="eliminar(${idx})" class="btn" style="background:#b30000;margin-top:6px;">
+          Eliminar
+        </button>
+      </div>
+    `).join("");
+  }
+
+  function reservar(){
+    const nombre = document.getElementById("nombre").value.trim();
+    const placa = document.getElementById("placa").value.trim();
+    const fecha = document.getElementById("fecha").value;
+    const hora = document.getElementById("hora").value;
+    const duracion = document.getElementById("duracion").value;
+    const puesto = document.getElementById("puesto").value;
+    const mensaje = document.getElementById("mensaje");
+
+    if(!nombre || !placa || !fecha || !hora){
+      mensaje.textContent = "Completa todos los campos.";
+      mensaje.style.color = "red";
+      return;
+    }
+
+    const reservas = obtenerReservas();
+
+    reservas.push({
+      nombre, placa, fecha, hora, duracion, puesto
+    });
+
+    guardarReservas(reservas);
+    mostrarReservas();
+
+    mensaje.textContent = "Reserva guardada correctamente.";
+    mensaje.style.color = "green";
+
+    document.getElementById("nombre").value = "";
+    document.getElementById("placa").value = "";
+  }
+
+  function eliminar(idx){
+    const reservas = obtenerReservas();
+    reservas.splice(idx, 1);
+    guardarReservas(reservas);
+    mostrarReservas();
+  }
+
+  // Inicializar
+  cargarPuestos();
+  mostrarReservas();
+</script>
+
+</body>
+</html>

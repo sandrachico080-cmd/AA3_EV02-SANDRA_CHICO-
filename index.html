@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta-name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Estación 300 - Menú</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #eaf5fb; /* azul pastel MUY suave */
+    }
+
+    /* Barra superior */
+    .header {
+      background-color: #bce3fa; /* azul pastel bonito */
+      padding: 15px 25px;
+      display: flex;
+      align-items: center;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+    }
+
+    /* Logo */
+    .header img {
+      height: 60px;
+      margin-right: 15px;
+    }
+
+    /* Título */
+    .header h1 {
+      color: #083c5f;
+      font-size: 26px;
+      font-weight: bold;
+      margin: 0;
+    }
+
+    /* Menú */
+    .menu {
+      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    .menu a {
+      text-decoration: none;
+      background: #bce3fa; /* azul pastel */
+      color: #083c5f;
+      padding: 12px 30px;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 18px;
+      transition: 0.3s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+    }
+
+    .menu a:hover {
+      background: #a3d8f7; /* azul pastel un poquito más fuerte */
+      transform: scale(1.06);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BARRA SUPERIOR -->
+  <div class="header">
+    <img src="img/logo.png" alt="Logo parqueadero">
+    <h1>Bienvenido a La Estación 300 - Medellín</h1>
+  </div>
+
+  <!-- BOTONES DE MENÚ -->
+ <div class="menu">
+    <a href="#">Inicio</a>
+    <a href="#">Reserva Vehículo</a>
+    <a href="#">Actualizar información</a>
+    <a href="#">Cerrar sesión</a>
+ </div>
+</div>
+</body>
+</html>
