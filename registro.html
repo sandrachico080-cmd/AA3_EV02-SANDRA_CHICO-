@@ -1,117 +1,29 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login - Parqueadero La Estación 300</title>
-
-  <style>
-    :root { --blue:#4a90e2; --soft:#eaf4ff; --nav:#063a5b; }
-
-    body {
-      margin: 0;
-      background: var(--soft);
-      font-family: Arial, Helvetica, sans-serif;
-    }
-
-    .container {
-      max-width: 380px;
-      margin: 70px auto;
-      background: white;
-      padding: 30px;
-      border-radius: 14px;
-      box-shadow: 0 6px 18px rgba(10,30,60,0.1);
-      text-align: center;
-    }
-    img {
-      width: 70px;
-      margin-bottom: 10px;
-    }
-
-    input {
-      width: 100%;
-      padding: 12px;
-      margin-top: 14px;
-      border-radius: 8px;
-      border: 1px solid #dceefb;
-    }
-
-    button {
-      width: 100%;
-      padding: 12px;
-      margin-top: 18px;
-      background: var(--nav);
-      color: white;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 16px;
-    }
-
-    #msg {
-      margin-top: 12px;
-      font-size: 14px;
-      font-weight: bold;
-    }
-
-    a {
-      margin-top: 14px;
-      display: block;
-      font-size: 14px;
-      color: var(--nav);
-      text-decoration: none;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Usuario</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <div class="form-container registro">
+        <h2 class="form-title">Registro de Usuario</h2>
+        <form action="procesar_registro.php" method="post" class="form">
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ingrese su nombre" required>
 
-  <div class="container">
-    <img src="img/logo.png" alt="Logo">
+            <label for="correo">Correo:</label>
+            <input type="email" id="correo" name="correo" placeholder="Ingrese su correo" required>
 
-    <h2>Iniciar Sesión</h2>
+            <label for="usuario">Usuario:</label>
+            <input type="text" id="usuario" name="usuario" placeholder="Ingrese un usuario" required>
 
-    <input id="usuario" placeholder="Usuario">
-    <input id="password" type="password" placeholder="Contraseña">
+            <label for="password">Contraseña:</label>
+            <input type="password" id="password" name="password" placeholder="Ingrese su contraseña" required>
 
-    <button id="btnLogin">Entrar</button>
-
-    <div id="msg"></div>
-
-    <a href="registro.html">Crear una cuenta</a>
-  </div>
-
-  <script>
-    const API = "http://localhost:5000";
-
-    document.getElementById("btnLogin").addEventListener("click", async () => {
-      const usuario = document.getElementById("usuario").value.trim();
-      const password = document.getElementById("password").value.trim();
-      const msg = document.getElementById("msg");
-
-      if (!usuario || !password) {
-        msg.style.color = "red";
-        msg.innerText = "Ingrese usuario y contraseña";
-        return;
-      }
-
-      const res = await fetch(API + "/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({ usuario, password })
-      });
-
-      const data = await res.json();
-
-      if (res.ok) {
-        sessionStorage.setItem("role", data.role);
-        window.location.href = "index.html";
-      } else {
-        msg.style.color = "red";
-        msg.innerText = data.mensaje;
-      }
-    });
-  </script>
-
+            <button type="submit" class="btn">Registrarse</button>
+        </form>
+    </div>
 </body>
 </html>

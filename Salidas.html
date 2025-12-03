@@ -1,9 +1,9 @@
-
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Registrar Salida - Parqueadero La Estación 300</title>
+  <title>Registrar Salida - Parqueadero La Estación</title>
 
   <style>
     :root { --blue:#4a90e2; --soft:#eaf4ff; --nav:#063a5b; }
@@ -23,9 +23,7 @@
       gap: 14px;
     }
 
-    header img {
-      height: 55px;
-    }
+    header img { height: 55px; }
 
     .container {
       max-width: 420px;
@@ -63,54 +61,65 @@
     }
   </style>
 </head>
+
 <body>
 
   <header>
-    <img src="../img/logo.png" alt="Logo">
+    <img src="img/logo.png" alt="Logo">
     <h2>Registrar Salida</h2>
   </header>
 
   <div class="container">
     <h3>Salida de Vehículo</h3>
 
-    <input id="placa" placeholder="Placa del vehículo">
+    <input id="placaSalida" placeholder="Placa del vehículo">
 
-    <button id="btnSalida">Registrar Salida</button>
+    <button onclick="registrarSalida()">Registrar Salida</button>
 
     <div id="msg"></div>
 
-    <a href="index.html" style="display:block;text-align:center;margin-top:12px;color:#063a5b;">Volver al panel</a>
+    <a href="index.html" style="display:block;text-align:center;margin-top:12px;color:#063a5b;">
+      Volver al menú
+    </a>
   </div>
 
-  <script>
-    const API = "http://localhost:5000";
+<script>
+  function obtenerReservas() {
+    return JSON.parse(localStorage.getItem("reservas") || "[]");
+  }
 
-    document.getElementById("btnSalida").addEventListener("click", async () => {
-      const placa = document.getElementById("placa").value.trim();
-      const msg = document.getElementById("msg");
+  function guardarReservas(data) {
+    localStorage.setItem("reservas", JSON.stringify(data));
+  }
 
-      if (!placa) {
-        msg.style.color = "red";
-        msg.innerText = "Ingrese una placa";
-        return;
-      }
+  function registrarSalida() {
+    const placa = document.getElementById("placaSalida").value.trim();
+    const msg = document.getElementById("msg");
 
-      const res = await fetch(API + "/salida/" + placa, {
-        method: "POST",
-        credentials: "include"
-      });
+    if (!placa) {
+      msg.style.color = "red";
+      msg.innerText = "Ingrese una placa";
+      return;
+    }
 
-      const data = await res.json();
+    let reservas = obtenerReservas();
+    const index = reservas.findIndex(r => r.placa.toLowerCase() === placa.toLowerCase());
 
-      if (res.ok) {
-        msg.style.color = "green";
-        msg.innerText = data.mensaje + " (Tiempo: " + data.tiempo_estacionado + ")";
-      } else {
-        msg.style.color = "red";
-        msg.innerText = data.mensaje;
-      }
-    });
-  </script>
+    if (index === -1) {
+      msg.style.color = "red";
+      msg.innerText = "No existe una reserva con esa placa";
+      return;
+    }
+
+    // Eliminar reserva
+    reservas.splice(index, 1);
+    guardarReservas(reservas);
+
+    msg.style.color = "green";
+    msg.innerText = "Salida registrada correctamente";
+  }
+</script>
+
 </body>
 </html>
 

@@ -1,0 +1,74 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #47a4d9, #bce3fa);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.login-card {
+    background: white;
+    padding: 35px 40px;
+    border-radius: 20px;
+    width: 320px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.logo {
+    width: 70px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    margin: 0;
+    color: #063a5b;
+}
+
+.sub {
+    margin-top: 5px;
+    font-size: 14px;
+    color: #063a5b;
+    opacity: 0.8;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 10px;
+    border: 1px solid #aacde4;
+}
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    background: #063a5b;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    margin-top: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #0477b0;
+}
+
+.mensaje {
+    margin-top: 10px;
+    height: 18px;
+    color: red;
+    font-size: 14px;
+}

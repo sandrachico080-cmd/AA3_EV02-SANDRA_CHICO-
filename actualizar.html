@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Actualizar Usuario - Parqueadero</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: #e8f0ff;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      background: #063a5b;
+      color: white;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header img {
+      height: 55px;
+    }
+
+    .container {
+      max-width: 420px;
+      margin: 40px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: 1px solid #cfd9e6;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #063a5b;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 16px;
+      font-size: 16px;
+    }
+
+    #msg {
+      margin-top: 12px;
+      text-align: center;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="img/logo.png" alt="Logo">
+    <h2>Actualizar Usuario</h2>
+  </header>
+
+  <div class="container">
+    <h3>Actualizar Información</h3>
+
+    <label>Correo actual:</label>
+    <input id="correoActual" type="email">
+
+    <label>Nuevo nombre:</label>
+    <input id="nuevoNombre" type="text">
+
+    <label>Nuevo correo:</label>
+    <input id="nuevoCorreo" type="email">
+
+    <button id="btnActualizar">Actualizar</button>
+
+    <div id="msg"></div>
+
+    <a href="index.html" style="display:block;text-align:center;margin-top:12px;color:#063a5b;">Volver al panel</a>
+  </div>
+
+  <script src="js/actualizar.js"></script>
+</body>
+</html>
